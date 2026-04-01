@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taste of Sri Lanka — Restaurant Website</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="header__brand">
+          <div class="logo" aria-hidden="true">🇱🇰</div>
+          <div>
+            <h1>Taste of Sri Lanka</h1>
+            <p class="subtle">Traditional flavors • Modern experience</p>
+          </div>
+        </div>
+        <nav class="nav" aria-label="Primary">
+          <a class="nav__link" href="#home">Home</a>
+          <a class="nav__link" href="#menu">Menu</a>
+          <a class="nav__link" href="#about">About</a>
+          <a class="nav__link" href="#contact">Contact</a>
+          <button id="adminToggleBtn" class="btn btn--ghost nav__btn" type="button" aria-pressed="false">
+            Admin: Off
+          </button>
+        </nav>
+      </header>
+
+      <main class="stack">
+        <section id="home" class="hero card">
+          <div class="hero__grid">
+            <div class="hero__copy">
+              <div class="pill">Sri Lankan Cuisine</div>
+              <h2 class="hero__title">Spice, coconut, and comfort—served fresh.</h2>
+              <p class="subtle hero__subtitle">
+                Explore kottu, hoppers, rice & curry, and island desserts. Add items to your cart, then
+                place an order request and print a bill.
+              </p>
+              <div class="hero__actions">
+                <a class="btn btn--primary" href="#menu">View Menu</a>
+                <a class="btn btn--ghost" href="#contact">Reserve a Table</a>
+              </div>
+              <div class="hero__stats">
+                <div class="stat">
+                  <div class="stat__value">7+</div>
+                  <div class="subtle tiny">Signature dishes</div>
+                </div>
+                <div class="stat">
+                  <div class="stat__value">Local</div>
+                  <div class="subtle tiny">Sri Lankan spices</div>
+                </div>
+                <div class="stat">
+                  <div class="stat__value">Fast</div>
+                  <div class="subtle tiny">Order requests</div>
+                </div>
+              </div>
+            </div>
+            <div class="hero__media" aria-hidden="true">
+              <div class="hero__plate">
+                <div class="hero__plateGlow"></div>
+                <img
+                  class="hero__img"
+                  src="./assets/images/hero.jpg"
+                  alt="Sri Lankan food"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1542528180-a1208c5169a5?auto=format&fit=crop&w=900&q=80';"
+                />
+                <div class="hero__plateText">
+                  <div class="hero__mediaTitle">Rice & Curry</div>
+                  <div class="subtle tiny">Try our daily specials</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="menu" class="grid">
+          <section class="card">
+            <div class="card__title card__title--row">
+              <div>
+                <h2>Menu</h2>
+                <p class="subtle" id="countLabel">0 items</p>
+              </div>
+              <div class="search">
+                <input id="searchInput" type="search" placeholder="Search foods…" />
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <button id="seedBtn" class="btn btn--ghost" type="button" title="Add sample menu items">
+                Seed Menu
+              </button>
+              <button id="resetMenuBtn" class="btn btn--danger" type="button" title="Reset menu items">
+                Reset Menu
+              </button>
+            </div>
+
+            <div id="emptyState" class="empty" hidden>
+              <div class="empty__icon" aria-hidden="true">🍽️</div>
+              <div>
+                <h3>No menu items</h3>
+                <p class="subtle">Click <strong>Seed Menu</strong> to add Sri Lankan foods.</p>
+              </div>
+            </div>
+
+            <ul id="foodList" class="list" aria-label="Menu list"></ul>
+          </section>
+
+          <section class="card">
+            <div class="card__title">
+              <h2>Order Request & Billing</h2>
+              <p class="subtle">Add items from the menu, then place the order and print a bill.</p>
+            </div>
+
+            <div id="adminPanel" class="admin" hidden>
+              <div class="admin__head">
+                <div class="pill">Admin</div>
+                <div class="subtle tiny">CRUD menu manager (local only)</div>
+              </div>
+              <form id="menuForm" class="form" autocomplete="off">
+                <input id="editingId" type="hidden" value="" />
+                <div class="field">
+                  <label for="nameInput">Food name</label>
+                  <input id="nameInput" type="text" placeholder="e.g. String Hoppers (Idiyappam)" required />
+                </div>
+                <div class="form__row">
+                  <div class="field field--grow">
+                    <label for="priceInput">Price (LKR)</label>
+                    <input id="priceInput" type="number" min="0" step="1" placeholder="e.g. 950" required />
+                  </div>
+                  <div class="field field--grow">
+                    <label for="imageInput">Image URL (optional)</label>
+                    <input id="imageInput" type="url" placeholder="https://…" />
+                  </div>
+                </div>
+                <div class="form__row">
+                  <button id="saveItemBtn" class="btn btn--primary" type="submit">Add Item</button>
+                  <button id="cancelEditBtn" class="btn btn--ghost" type="button" hidden>Cancel</button>
+                </div>
+                <div class="subtle tiny">
+                  Tip: Turn Admin on to edit/delete directly from menu cards.
+                </div>
+              </form>
+            </div>
+
+            <div class="form">
+              <div class="form__row">
+                <div class="field field--grow">
+                  <label for="customerInput">Customer name (optional)</label>
+                  <input id="customerInput" type="text" placeholder="e.g. Nimal" maxlength="40" />
+                </div>
+                <div class="field field--fixed">
+                  <label for="tableInput">Table</label>
+                  <input id="tableInput" type="text" placeholder="1" maxlength="10" />
+                </div>
+              </div>
+
+              <div class="cart">
+                <div class="cart__title">
+                  <div class="pill">Cart</div>
+                  <div class="subtle tiny" id="cartCountLabel">0 items</div>
+                  <button id="clearCartBtn" class="btn btn--ghost cart__clear" type="button">Clear</button>
+                </div>
+                <ul id="cartList" class="cart__list" aria-label="Cart items"></ul>
+                <div id="cartEmpty" class="empty" hidden>
+                  <div class="empty__icon" aria-hidden="true">🧾</div>
+                  <div>
+                    <h3>Cart is empty</h3>
+                    <p class="subtle">Add items from the menu.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="totals">
+                <div class="totals__row">
+                  <div class="subtle">Subtotal</div>
+                  <div id="subtotalValue" class="totals__value">Rs 0</div>
+                </div>
+                <div class="totals__row">
+                  <div class="subtle">Discount</div>
+                  <div class="totals__value">
+                    <label class="sr-only" for="discountInput">Discount</label>
+                    <input
+                      id="discountInput"
+                      class="totals__input"
+                      type="number"
+                      min="0"
+                      step="1"
+                      value="0"
+                      placeholder="0"
+                    />
+                  </div>
+                </div>
+                <div class="totals__row totals__row--strong">
+                  <div>Total</div>
+                  <div id="totalValue" class="totals__value">Rs 0</div>
+                </div>
+                <div class="totals__row">
+                  <div class="subtle">Cash</div>
+                  <div class="totals__value">
+                    <label class="sr-only" for="cashInput">Cash</label>
+                    <input
+                      id="cashInput"
+                      class="totals__input"
+                      type="number"
+                      min="0"
+                      step="1"
+                      value="0"
+                      placeholder="0"
+                    />
+                  </div>
+                </div>
+                <div class="totals__row">
+                  <div class="subtle">Balance</div>
+                  <div id="balanceValue" class="totals__value">Rs 0</div>
+                </div>
+              </div>
+
+              <div class="form__row">
+                <button id="placeOrderBtn" class="btn btn--primary" type="button">Place Order</button>
+                <button id="printBtn" class="btn btn--ghost" type="button">Print Bill</button>
+              </div>
+
+              <section id="receipt" class="receipt" hidden aria-label="Receipt">
+                <div class="receipt__head">
+                  <div>
+                    <div class="receipt__title">Receipt</div>
+                    <div class="subtle tiny" id="receiptMeta"></div>
+                  </div>
+                  <div class="pill" id="receiptNo"></div>
+                </div>
+                <div id="receiptItems" class="receipt__items"></div>
+                <div class="receipt__totals">
+                  <div class="totals__row">
+                    <div class="subtle">Subtotal</div>
+                    <div id="receiptSubtotal">Rs 0</div>
+                  </div>
+                  <div class="totals__row">
+                    <div class="subtle">Discount</div>
+                    <div id="receiptDiscount">Rs 0</div>
+                  </div>
+                  <div class="totals__row totals__row--strong">
+                    <div>Total</div>
+                    <div id="receiptTotal">Rs 0</div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </section>
+        </section>
+
+        <section id="about" class="card">
+          <div class="card__title">
+            <h2>About</h2>
+            <p class="subtle">A little story, and a lot of flavor.</p>
+          </div>
+          <div class="cols">
+            <div>
+              <h3>Our story</h3>
+              <p class="subtle">
+                Taste of Sri Lanka celebrates home-style cooking: toasted spices, coconut milk, sambols,
+                and slow-simmered curries. Our menu is inspired by street-food favorites and family
+                recipes from across the island.
+              </p>
+            </div>
+            <div>
+              <h3>Sri Lankan food culture</h3>
+              <ul class="bullets subtle">
+                <li>Rice & curry with seasonal vegetables</li>
+                <li>Hoppers and string hoppers with sambols</li>
+                <li>Kottu — the iconic night-market comfort food</li>
+                <li>Sweet endings like watalappan</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" class="card">
+          <div class="card__title">
+            <h2>Contact & Reservations</h2>
+            <p class="subtle">Send a message or request a table.</p>
+          </div>
+          <div class="cols">
+            <form id="contactForm" class="form">
+              <div class="form__row">
+                <div class="field field--grow">
+                  <label for="contactName">Name</label>
+                  <input id="contactName" type="text" required placeholder="Your name" maxlength="60" />
+                </div>
+                <div class="field field--grow">
+                  <label for="contactEmail">Email</label>
+                  <input id="contactEmail" type="email" required placeholder="you@email.com" maxlength="80" />
+                </div>
+              </div>
+              <div class="form__row">
+                <div class="field field--grow">
+                  <label for="contactPhone">Phone (optional)</label>
+                  <input id="contactPhone" type="tel" placeholder="+94…" maxlength="24" />
+                </div>
+                <div class="field field--grow">
+                  <label for="contactDate">Reservation date (optional)</label>
+                  <input id="contactDate" type="date" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="contactMessage">Message</label>
+                <input
+                  id="contactMessage"
+                  type="text"
+                  required
+                  placeholder="Tell us what you’d like (reservation size, preferences, etc.)"
+                  maxlength="160"
+                />
+              </div>
+              <div class="form__row">
+                <button class="btn btn--primary" type="submit">Send</button>
+                <div id="contactStatus" class="subtle tiny" role="status" aria-live="polite"></div>
+              </div>
+            </form>
+
+            <div class="map">
+              <div class="map__frame" role="group" aria-label="Google map placeholder">
+                <div class="map__badge pill">Map</div>
+                <div class="map__text">
+                  <div class="map__title">Find us</div>
+                  <div class="subtle tiny">
+                    Replace this placeholder with a Google Maps embed for your real location.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer subtle tiny">
+       Developed by Yathees 
+      </footer>
+    </div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
+
